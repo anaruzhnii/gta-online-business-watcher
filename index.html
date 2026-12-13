@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTA Business Watcher</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Runs before first paint (no flash). 'auto' follows the system light/dark setting.
+      var THEME_KEY = 'gta-business-watcher:theme'
+      var schemeQuery = matchMedia('(prefers-color-scheme: light)')
+      function applyTheme(pref) {
+        document.documentElement.dataset.scheme = pref === 'auto' ? (schemeQuery.matches ? 'light' : 'dark') : pref
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || 'auto')
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <h1>GTA Business Watcher</h1>
+        <button id="session" class="session"></button>
+        <span id="clock" class="eta"></span>
+      </header>
+      <p class="hint">
+        Businesses only produce while you are in a GTA Online session. Levels advance only while the toggle is on.
+      </p>
+
+      <div class="toolbar">
+        <label class="field"><span>Event boost ×</span><input id="gmult" type="number" min="0" step="0.25" /></label>
+        <label class="check"><input id="sound" type="checkbox" /> Sound</label>
+        <button id="notif" hidden></button>
+        <button id="export">Export</button>
+        <label class="button">Import<input id="import" type="file" accept="application/json" hidden /></label>
+        <label class="field"><span>Theme</span>
+          <select id="theme">
+            <option value="auto">Auto (system)</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label class="field"><span>Add business</span><select id="add"></select></label>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="hint">Add a business above, then drag its bars to match your in-game levels.</p>
+    </main>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
